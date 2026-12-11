@@ -1,0 +1,292 @@
+/* styles.css — Theme-adaptive styles for Gemini Usage Tracker (Sidebar + Composer Bar) */
+
+.gut-root {
+  font-family: "Google Sans", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+.gut-root *,
+.gut-root *::before,
+.gut-root *::after {
+  box-sizing: border-box;
+}
+
+/* Theme tokens */
+.gut-dark {
+  --gut-bg: rgba(255, 255, 255, 0.04);
+  --gut-bg-hover: rgba(255, 255, 255, 0.08);
+  --gut-border: rgba(255, 255, 255, 0.1);
+  --gut-text: #e3e3e3;
+  --gut-muted: #9aa0a6;
+  --gut-track: rgba(255, 255, 255, 0.12);
+  --gut-ok: #8ab4f8;
+  --gut-warn: #fbbc04;
+  --gut-danger: #f28b82;
+}
+
+.gut-light {
+  --gut-bg: rgba(0, 0, 0, 0.03);
+  --gut-bg-hover: rgba(0, 0, 0, 0.06);
+  --gut-border: rgba(0, 0, 0, 0.09);
+  --gut-text: #1f1f1f;
+  --gut-muted: #5f6368;
+  --gut-track: rgba(0, 0, 0, 0.1);
+  --gut-ok: #1a73e8;
+  --gut-warn: #e37400;
+  --gut-danger: #d93025;
+}
+
+/* Severity colors */
+.gut-sev-ok { color: var(--gut-ok); }
+.gut-sev-warn { color: var(--gut-warn); }
+.gut-sev-danger { color: var(--gut-danger); }
+.gut-sev-muted { color: var(--gut-muted); }
+
+.gut-fill.gut-sev-ok { background: var(--gut-ok); }
+.gut-fill.gut-sev-warn { background: var(--gut-warn); }
+.gut-fill.gut-sev-danger { background: var(--gut-danger); }
+.gut-fill.gut-sev-muted { background: var(--gut-muted); }
+
+/* ================= Sidebar Panel ================= */
+
+.gut-sidebar {
+  margin: 8px 12px 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--gut-bg);
+  border: 1px solid var(--gut-border);
+  color: var(--gut-text);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.gut-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.gut-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gut-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gut-muted);
+  letter-spacing: 0.02em;
+}
+
+.gut-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.gut-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--gut-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.gut-icon-btn:hover,
+.gut-icon-btn.gut-active {
+  background: var(--gut-bg-hover);
+  color: var(--gut-text);
+}
+
+.gut-icon-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.gut-spin svg {
+  animation: gut-rotate 0.85s linear infinite;
+}
+
+@keyframes gut-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.gut-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.gut-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.gut-row-label {
+  color: var(--gut-text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.gut-row-pct {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.gut-row-timer {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--gut-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.gut-clock-ico {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.gut-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--gut-track);
+  overflow: hidden;
+}
+
+.gut-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.gut-status {
+  font-size: 11.5px;
+  color: var(--gut-muted);
+  padding: 2px 0;
+}
+
+.gut-status.gut-err {
+  color: var(--gut-danger);
+}
+
+.gut-inline-settings {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gut-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--gut-text);
+}
+
+.gut-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.gut-toggle input {
+  accent-color: var(--gut-ok);
+  margin: 0;
+}
+
+.gut-inline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gut-inline-row select {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--gut-border);
+  background: var(--gut-bg);
+  color: var(--gut-text);
+}
+
+/* ================= Composer Bar ================= */
+
+.gut-composer {
+  width: 100%;
+  max-width: 760px;
+  margin: 6px auto 2px;
+  padding: 0 12px;
+}
+
+.gut-comp-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gut-bg);
+  border: 1px solid var(--gut-border);
+  font-size: 11.5px;
+  color: var(--gut-muted);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.gut-comp-inner:hover {
+  background: var(--gut-bg-hover);
+}
+
+.gut-comp-label {
+  white-space: nowrap;
+  color: var(--gut-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.gut-comp-sep {
+  margin: 0 4px;
+  color: var(--gut-muted);
+}
+
+.gut-comp-secondary {
+  color: var(--gut-muted);
+  font-size: 11px;
+}
+
+.gut-comp-track {
+  flex: 1;
+  min-width: 48px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--gut-track);
+  overflow: hidden;
+}
+
+.gut-comp-reset {
+  white-space: nowrap;
+  color: var(--gut-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gut-comp-muted {
+  width: 100%;
+  text-align: center;
+  color: var(--gut-muted);
+}

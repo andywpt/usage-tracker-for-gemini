@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 用量追蹤器</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="" class="logo" />
+        <div class="title">Gemini 用量追蹤器</div>
+      </div>
+      <button id="refreshBtn" class="icon-btn" title="立即重新整理" aria-label="重新整理">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.65M13.5 2.5v2.8h-2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <section class="settings">
+      <div class="settings-title">顯示設定</div>
+      <label class="setting-row">
+        <span>側邊欄「用量」區塊</span>
+        <input type="checkbox" id="optSidebar" />
+      </label>
+      <label class="setting-row">
+        <span>輸入框下方進度條</span>
+        <input type="checkbox" id="optComposer" />
+      </label>
+      <div class="setting-row">
+        <span>自動更新頻率</span>
+        <select id="optPoll">
+          <option value="1">每 1 分鐘</option>
+          <option value="2">每 2 分鐘</option>
+          <option value="5">每 5 分鐘</option>
+          <option value="10">每 10 分鐘</option>
+        </select>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
